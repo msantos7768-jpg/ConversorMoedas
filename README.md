@@ -33,7 +33,7 @@ O projeto foi desenvolvido com o objetivo de praticar o consumo de APIs REST, ma
 ```text
 conversor-moedas/
 │
-├── app.py
+├── conversorMoedas.py
 ├── requirements.txt
 │
 ├── templates/
@@ -47,7 +47,7 @@ conversor-moedas/
 
 | Arquivo | Descrição |
 |---|---|
-| `app.py` | Gerenciamento das rotas, consumo da API e processamento da conversão. |
+| `conversorMoedas.py` | Gerenciamento das rotas, consumo da API e processamento da conversão. |
 | `index.html` | Interface e formulário de conversão. |
 | `style.css` | Estilização da aplicação. |
 | `requirements.txt` | Dependências do projeto. |
@@ -178,7 +178,7 @@ pip install -r requirements.txt
 ### 5. Execute a aplicação
 
 ```bash
-python app.py
+python conversorMoedas.py
 ```
 
 ### 6. Acesse no navegador
