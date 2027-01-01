@@ -1,3 +1,4 @@
+##Código original 
 import requests
 base = input("Digite a moeda base (ex: USD, EUR, BRL): ").strip().upper()
 quote = input("Digite a moeda de cotação (ex: USD, EUR, BRL): ").strip().upper()
