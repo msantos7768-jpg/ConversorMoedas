@@ -1,24 +1,62 @@
-##Código original 
+from flask import Flask, render_template, request
 import requests
-base = input("Digite a moeda base (ex: USD, EUR, BRL): ").strip().upper()
-quote = input("Digite a moeda de cotação (ex: USD, EUR, BRL): ").strip().upper()
-valor = input("Digite o valor a ser convertido: ").strip()
 
-url = f"https://api.frankfurter.dev/v2/rate/{base}/{quote}"
+app = Flask(__name__)
 
-resposta = requests.get(url)
+@app.route("/", methods=["GET", "POST"])
+def index():
 
-if resposta.status_code == 200:
-    dados = resposta.json()
-    if isinstance(dados, dict) and "error" in dados:
-        print("Erro na consulta:", dados["error"])
-    else:
-        date = dados["date"]
-        rate = dados["rate"]
-        print(f"Taxa de câmbio em {date}")
-        print("=" * 5)
-        print(f"1 {base} = {rate:.2f} {quote}")
-        valorConvertido = float(valor) * float(rate) 
-        print(f"Valor convertido: {float(valor):.1f} * {float(rate):.2f} = {valorConvertido:.2f} {quote}")
-else:
-    print("Erro ao consultar a API. Código de status:", resposta.status_code)
+    resultado = None
+    rate = None
+    date = None
+    erro = None
+    base = None
+    quote = None
+
+    if request.method == "POST":
+
+        base = request.form["base"].strip().upper()
+        quote = request.form["quote"].strip().upper()
+        valor = request.form["valor"].strip()
+
+        url = f"https://api.frankfurter.dev/v2/rate/{base}/{quote}"
+
+        try:
+            resposta = requests.get(url, timeout=10)
+
+            if resposta.status_code == 200:
+
+                dados = resposta.json()
+
+                if isinstance(dados, dict) and "error" in dados:
+                    erro = dados["error"]
+
+                else:
+                    date = dados["date"]
+                    rate = dados["rate"]
+
+                    valorConvertido = float(valor) * float(rate)
+
+                    resultado = round(valorConvertido, 2)
+
+            else:
+                erro = f"Erro na API: {resposta.status_code}"
+
+        except requests.exceptions.RequestException:
+            erro = "Não foi possível conectar à API."
+
+        except ValueError:
+            erro = "Informe um valor numérico válido."
+
+    return render_template(
+        "index.html",
+        resultado=resultado,
+        rate=rate,
+        date=date,
+        erro=erro,
+        base=base,
+        quote=quote
+    )
+
+if __name__ == "__main__":
+    app.run(debug=True)
